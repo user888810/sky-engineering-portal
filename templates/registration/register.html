@@ -1,0 +1,81 @@
+{% extends "base/base.html" %}
+{% block title %}Register – Sky Engineering Portal{% endblock %}
+{% block extra_css %}
+<style>
+.register-outer {
+    width: 100%;
+    max-width: 480px;
+    padding: 24px;
+}
+.register-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+.sky-wordmark {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    background: linear-gradient(90deg,#FF5500 0%,#FF1060 28%,#CC00DD 60%,#3355FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+</style>
+{% endblock %}
+{% block content %}
+<div class="register-outer">
+    <div class="text-center" style="margin-bottom:24px;">
+        <div class="sky-wordmark">sky</div>
+        <div style="font-size:9px;text-transform:uppercase;letter-spacing:2.5px;color:var(--t2);margin-top:4px;">Engineering Portal</div>
+    </div>
+    <div class="register-card">
+        <h5 class="fw-bold text-center mb-1" style="font-size:1.1rem;">Create an account</h5>
+        <p class="text-center" style="color:var(--t2);font-size:0.83rem;margin-bottom:22px;">Sky Engineering Portal</p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-6">
+                    <label class="form-label">First Name</label>
+                    {{ form.first_name }}
+                    {% if form.first_name.errors %}<div class="text-danger small mt-1">{{ form.first_name.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-6">
+                    <label class="form-label">Last Name</label>
+                    {{ form.last_name }}
+                    {% if form.last_name.errors %}<div class="text-danger small mt-1">{{ form.last_name.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Username</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}<div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Email Address</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Password</label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}<div class="text-danger small mt-1">{{ form.password1.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Confirm Password</label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}<div class="text-danger small mt-1">{{ form.password2.errors.0 }}</div>{% endif %}
+                </div>
+            </div>
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-sky fw-semibold py-2">Create Account</button>
+            </div>
+        </form>
+    </div>
+    <div class="text-center mt-3">
+        <a href="{% url 'login' %}" style="color:var(--purple);font-size:0.83rem;">Already have an account? Sign in</a>
+    </div>
+</div>
+{% endblock %}

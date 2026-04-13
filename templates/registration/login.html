@@ -1,0 +1,62 @@
+{% extends "base/base.html" %}
+{% block title %}Sign In – Sky Engineering Portal{% endblock %}
+{% block extra_css %}
+<style>
+.login-outer {
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+}
+.login-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+.sky-wordmark {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    background: linear-gradient(90deg,#FF5500 0%,#FF1060 28%,#CC00DD 60%,#3355FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+</style>
+{% endblock %}
+{% block content %}
+<div class="login-outer">
+    <div class="text-center" style="margin-bottom:28px;">
+        <div class="sky-wordmark">sky</div>
+        <div style="font-size:9px;text-transform:uppercase;letter-spacing:2.5px;color:var(--t2);margin-top:4px;">Engineering Portal</div>
+    </div>
+    <div class="login-card">
+        <h5 class="fw-bold text-center mb-1" style="font-size:1.1rem;">Welcome back</h5>
+        <p class="text-center" style="color:var(--t2);font-size:0.83rem;margin-bottom:22px;">Sign in to your account</p>
+        <form method="post">
+            {% csrf_token %}
+            {% if form.errors %}
+            <div class="alert alert-danger py-2 small mb-3">Invalid username or password.</div>
+            {% endif %}
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" autofocus required placeholder="Enter your username">
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required placeholder="••••••••">
+            </div>
+            <input type="hidden" name="next" value="{{ next }}">
+            <div class="d-grid">
+                <button type="submit" class="btn btn-sky fw-semibold py-2">Sign In</button>
+            </div>
+        </form>
+    </div>
+    <div class="text-center mt-3">
+        <span style="color:var(--t2);font-size:0.83rem;">No account?</span>
+        <a href="{% url 'accounts:register' %}" class="ms-1 fw-semibold" style="color:var(--purple);font-size:0.83rem;">Register here</a>
+    </div>
+</div>
+{% endblock %}
